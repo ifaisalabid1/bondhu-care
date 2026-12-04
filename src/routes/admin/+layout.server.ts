@@ -10,7 +10,8 @@ export const load: LayoutServerLoad = ({ locals }) => {
       id: locals.user.id,
       name: locals.user.name,
       email: locals.user.email,
-      role: locals.user.role === "admin" ? ("admin" as const) : ("coordinator" as const)
+      role: locals.user.role === "admin" ? ("admin" as const) : ("coordinator" as const),
+      twoFactorEnabled: Boolean(locals.user.twoFactorEnabled)
     }
   };
 };

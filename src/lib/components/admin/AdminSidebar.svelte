@@ -6,6 +6,7 @@
   import HeartPulseIcon from "@lucide/svelte/icons/heart-pulse";
   import HelpCircleIcon from "@lucide/svelte/icons/help-circle";
   import InboxIcon from "@lucide/svelte/icons/inbox";
+  import KeyRoundIcon from "@lucide/svelte/icons/key-round";
   import LayoutDashboardIcon from "@lucide/svelte/icons/layout-dashboard";
   import LogOutIcon from "@lucide/svelte/icons/log-out";
   import MapPinIcon from "@lucide/svelte/icons/map-pin";
@@ -30,6 +31,7 @@
       name: string;
       email: string;
       role: "admin" | "coordinator";
+      twoFactorEnabled: boolean;
     };
   }
 
@@ -48,7 +50,8 @@
     | "/admin/faqs"
     | "/admin/testimonials"
     | "/admin/staff"
-    | "/admin/audit-logs";
+    | "/admin/audit-logs"
+    | "/admin/security";
 
   interface NavItem {
     label: string;
@@ -91,6 +94,7 @@
     {
       label: "Governance",
       items: [
+        { label: "Security & 2FA", href: "/admin/security", icon: KeyRoundIcon },
         { label: "Staff Accounts", href: "/admin/staff", icon: UserCogIcon, adminOnly: true },
         { label: "Audit Logs", href: "/admin/audit-logs", icon: ScrollTextIcon, adminOnly: true }
       ]
@@ -220,6 +224,13 @@
                 </Badge>
               </DropdownMenu.Label>
               <DropdownMenu.Separator />
+              <DropdownMenu.Item onclick={() => void goto(resolve("/admin/security" as "/"))}>
+                <KeyRoundIcon />
+                <span>Authenticator (2FA)</span>
+                <Badge variant={user.twoFactorEnabled ? "outline" : "secondary"} class="ml-auto">
+                  {user.twoFactorEnabled ? "On" : "Off"}
+                </Badge>
+              </DropdownMenu.Item>
               <DropdownMenu.Item onclick={handleSignOut} disabled={signingOut}>
                 <LogOutIcon />
                 <span>{signingOut ? "Signing out..." : "Sign out"}</span>

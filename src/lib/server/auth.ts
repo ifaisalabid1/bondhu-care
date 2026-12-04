@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin } from "better-auth/plugins";
+import { admin, twoFactor } from "better-auth/plugins";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { BETTER_AUTH_SECRET, BETTER_AUTH_URL } from "$app/env/private";
 import { getRequestEvent } from "$app/server";
@@ -12,6 +12,7 @@ import { staffPasswordResetEmail } from "#lib/server/mail/templates.js";
 import { sendMail } from "#lib/server/mail/transporter.js";
 
 export const auth = betterAuth({
+  appName: "Bondhu Care",
   secret: BETTER_AUTH_SECRET,
   baseURL: BETTER_AUTH_URL,
   database: drizzleAdapter(db, {
@@ -47,6 +48,9 @@ export const auth = betterAuth({
       roles: staffRoles,
       defaultRole: "coordinator",
       adminRoles: ["admin"]
+    }),
+    twoFactor({
+      issuer: "Bondhu Care"
     }),
     // Must remain last in the plugins array for SvelteKit cookie handling.
     sveltekitCookies(getRequestEvent)

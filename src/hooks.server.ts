@@ -98,6 +98,7 @@ const authAndAdminGuardHandle: Handle = async ({ event, resolve }) => {
     isAuthEndpoint &&
     event.request.method === "POST" &&
     (pathname.includes("/sign-in") ||
+      pathname.includes("/two-factor/verify-") ||
       pathname.includes("/request-password-reset") ||
       pathname.includes("/reset-password"))
   ) {

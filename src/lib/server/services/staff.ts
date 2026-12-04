@@ -1,15 +1,16 @@
 import { error } from "@sveltejs/kit";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import { BETTER_AUTH_URL } from "$app/env/private";
 import {
   banStaffInputSchema,
   createStaffInputSchema,
+  resetStaffTwoFactorInputSchema,
   updateStaffRoleInputSchema
 } from "#lib/schemas/staff.js";
 import { auth } from "#lib/server/auth.js";
 import { requireAdmin } from "#lib/server/authz.js";
 import { db } from "#lib/server/db/index.js";
-import { user } from "#lib/server/db/schema/index.js";
+import { twoFactor, user, verification } from "#lib/server/db/schema/index.js";
 import { logger } from "#lib/server/logger.js";
 import { recordAuditLog } from "#lib/server/services/audit.js";
 
@@ -24,6 +25,7 @@ export async function listStaffMembers(locals: App.Locals) {
       banned: user.banned,
       banReason: user.banReason,
       emailVerified: user.emailVerified,
+      twoFactorEnabled: user.twoFactorEnabled,
       createdAt: user.createdAt
     })
     .from(user)
@@ -154,6 +156,41 @@ export async function setStaffMemberBanStatus(
     entityType: "user",
     entityId: input.userId,
     metadata: { email: target.email, reason: input.banReason || null },
+    ipAddress: ipAddress ?? null
+  });
+}
+
+export async function resetStaffTwoFactor(
+  locals: App.Locals,
+  rawInput: unknown,
+  ipAddress?: string | null
+) {
+  const actor = requireAdmin(locals);
+  const input = resetStaffTwoFactorInputSchema.parse(rawInput);
+
+  if (input.userId === actor.id) {
+    error(400, "Use Security & 2FA settings to disable your own authenticator.");
+  }
+
+  const target = await db.query.user.findFirst({ where: eq(user.id, input.userId) });
+  if (!target) error(404, "Staff user not found.");
+
+  await db.transaction(async (tx) => {
+    await tx.delete(twoFactor).where(eq(twoFactor.userId, input.userId));
+    await tx
+      .delete(verification)
+      .where(
+        and(eq(verification.value, input.userId), like(verification.identifier, "trust-device-%"))
+      );
+    await tx.update(user).set({ twoFactorEnabled: false }).where(eq(user.id, input.userId));
+  });
+
+  await recordAuditLog({
+    actorUserId: actor.id,
+    action: "staff.two_factor_reset",
+    entityType: "user",
+    entityId: input.userId,
+    metadata: { email: target.email },
     ipAddress: ipAddress ?? null
   });
 }

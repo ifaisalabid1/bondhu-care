@@ -38,4 +38,19 @@ export const banStaffInputSchema = z.object({
   banReason: z.string().trim().max(300).optional().default("")
 });
 
+export const resetStaffTwoFactorInputSchema = z.object({
+  userId: z.string().trim().min(1)
+});
+
+export const totpCodeInputSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit code from your authenticator app")
+});
+
+export const backupCodeInputSchema = z.object({
+  code: z.string().trim().min(6, "Enter a valid backup recovery code").max(64)
+});
+
 export type CreateStaffInput = z.infer<typeof createStaffInputSchema>;

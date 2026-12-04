@@ -6,6 +6,7 @@
   import UserPlusIcon from "@lucide/svelte/icons/user-plus";
   import { deserialize, enhance } from "$app/forms";
   import { invalidateAll } from "$app/navigation";
+  import KeyRoundIcon from "@lucide/svelte/icons/key-round";
   import { STAFF_ROLES } from "#lib/permissions.js";
   import * as Alert from "#lib/components/ui/alert/index.js";
   import { Badge } from "#lib/components/ui/badge/index.js";
@@ -33,6 +34,42 @@
   let banReason = $state("");
   let banDialogOpen = $state(false);
   let savingBan = $state(false);
+  let resetTwoFactorTarget = $state<{ id: string; name: string } | null>(null);
+  let resetTwoFactorDialogOpen = $state(false);
+  let resettingTwoFactor = $state(false);
+
+  function promptResetTwoFactor(userId: string, name: string) {
+    resetTwoFactorTarget = { id: userId, name };
+    resetTwoFactorDialogOpen = true;
+  }
+
+  async function submitResetTwoFactor(event: SubmitEvent) {
+    event.preventDefault();
+    if (!resetTwoFactorTarget) return;
+    resettingTwoFactor = true;
+    try {
+      const body = new FormData();
+      body.set("userId", resetTwoFactorTarget.id);
+      const response = await fetch("?/resetTwoFactor", { method: "POST", body });
+      const result = deserialize(await response.text());
+      if (result.type === "failure") {
+        toast.error(
+          typeof result.data?.message === "string"
+            ? result.data.message
+            : "Failed to reset authenticator."
+        );
+        return;
+      }
+      toast.success(`Reset authenticator 2FA for ${resetTwoFactorTarget.name}`);
+      resetTwoFactorDialogOpen = false;
+      resetTwoFactorTarget = null;
+      await invalidateAll();
+    } catch {
+      toast.error("Unable to reset authenticator right now.");
+    } finally {
+      resettingTwoFactor = false;
+    }
+  }
 
   $effect(() => {
     if (form && "saved" in form && form.saved && form.action === "create") {
@@ -154,6 +191,7 @@
                 <Table.Head>Staff Member</Table.Head>
                 <Table.Head>Role</Table.Head>
                 <Table.Head>Status</Table.Head>
+                <Table.Head>2FA</Table.Head>
                 <Table.Head>Created</Table.Head>
                 <Table.Head class="text-right">Access</Table.Head>
               </Table.Row>
@@ -204,25 +242,43 @@
                       {isBanned ? "Suspended" : "Active"}
                     </Badge>
                   </Table.Cell>
+                  <Table.Cell>
+                    <Badge variant={member.twoFactorEnabled ? "outline" : "secondary"}>
+                      {member.twoFactorEnabled ? "Active" : "Off"}
+                    </Badge>
+                  </Table.Cell>
                   <Table.Cell class="text-xs text-muted-foreground">
                     {formatDate(member.createdAt)}
                   </Table.Cell>
                   <Table.Cell class="text-right">
                     {#if !isSelf}
-                      <Button
-                        type="button"
-                        variant={isBanned ? "outline" : "ghost"}
-                        size="sm"
-                        onclick={() => promptBanToggle(member.id, member.name, isBanned)}
-                      >
-                        {#if isBanned}
-                          <ShieldCheckIcon data-icon="inline-start" />
-                          Reactivate
-                        {:else}
-                          <BanIcon data-icon="inline-start" />
-                          Suspend
+                      <div class="flex items-center justify-end gap-1">
+                        {#if member.twoFactorEnabled}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onclick={() => promptResetTwoFactor(member.id, member.name)}
+                          >
+                            <KeyRoundIcon data-icon="inline-start" />
+                            Reset 2FA
+                          </Button>
                         {/if}
-                      </Button>
+                        <Button
+                          type="button"
+                          variant={isBanned ? "outline" : "ghost"}
+                          size="sm"
+                          onclick={() => promptBanToggle(member.id, member.name, isBanned)}
+                        >
+                          {#if isBanned}
+                            <ShieldCheckIcon data-icon="inline-start" />
+                            Reactivate
+                          {:else}
+                            <BanIcon data-icon="inline-start" />
+                            Suspend
+                          {/if}
+                        </Button>
+                      </div>
                     {/if}
                   </Table.Cell>
                 </Table.Row>
@@ -365,6 +421,40 @@
             Saving...
           {:else}
             {banTarget?.banned ? "Reactivate" : "Suspend"}
+          {/if}
+        </Button>
+      </Dialog.Footer>
+    </form>
+  </Dialog.Content>
+</Dialog.Root>
+
+<Dialog.Root bind:open={resetTwoFactorDialogOpen}>
+  <Dialog.Content class="sm:max-w-md">
+    <Dialog.Header>
+      <Dialog.Title>Reset Staff Authenticator (2FA)</Dialog.Title>
+      <Dialog.Description>
+        Remove the active authenticator app and trusted-browser tokens for
+        {resetTwoFactorTarget?.name ?? "this staff member"} so they can sign in with password and re-enroll
+        a new device.
+      </Dialog.Description>
+    </Dialog.Header>
+
+    <form onsubmit={submitResetTwoFactor}>
+      <Dialog.Footer>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={resettingTwoFactor}
+          onclick={() => (resetTwoFactorDialogOpen = false)}
+        >
+          Cancel
+        </Button>
+        <Button type="submit" variant="destructive" disabled={resettingTwoFactor}>
+          {#if resettingTwoFactor}
+            <Spinner data-icon="inline-start" />
+            Resetting...
+          {:else}
+            Reset 2FA
           {/if}
         </Button>
       </Dialog.Footer>

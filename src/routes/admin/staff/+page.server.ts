@@ -7,6 +7,7 @@ import {
 import {
   createStaffMember,
   listStaffMembers,
+  resetStaffTwoFactor,
   setStaffMemberBanStatus,
   updateStaffMemberRole
 } from "#lib/server/services/staff.js";
@@ -67,6 +68,22 @@ export const actions: Actions = {
         getClientAddress()
       );
       return { action: "ban", saved: true };
+    } catch (err) {
+      return handleAdminActionError(err);
+    }
+  },
+
+  resetTwoFactor: async ({ locals, request, getClientAddress }) => {
+    const formData = await request.formData();
+    try {
+      await resetStaffTwoFactor(
+        locals,
+        {
+          userId: parseStringField(formData, "userId")
+        },
+        getClientAddress()
+      );
+      return { action: "resetTwoFactor", saved: true };
     } catch (err) {
       return handleAdminActionError(err);
     }

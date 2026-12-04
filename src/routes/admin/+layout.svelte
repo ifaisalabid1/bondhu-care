@@ -2,6 +2,7 @@
   import "../../styles/admin.css";
   import AdminSidebar from "#lib/components/admin/AdminSidebar.svelte";
   import { Badge } from "#lib/components/ui/badge/index.js";
+  import { resolve } from "$app/paths";
   import { Separator } from "#lib/components/ui/separator/index.js";
   import * as Sidebar from "#lib/components/ui/sidebar/index.js";
   import { Toaster } from "#lib/components/ui/sonner/index.js";
@@ -26,9 +27,16 @@
           <Separator orientation="vertical" class="h-4" />
           <span class="text-sm font-medium text-muted-foreground">Bondhu Care Admin</span>
         </div>
-        <Badge variant={data.user.role === "admin" ? "default" : "secondary"}>
-          {data.user.role === "admin" ? "Admin" : "Coordinator"}
-        </Badge>
+        <div class="flex items-center gap-2">
+          <a href={resolve("/admin/security" as "/")} class="inline-flex items-center">
+            <Badge variant={data.user.twoFactorEnabled ? "outline" : "secondary"}>
+              {data.user.twoFactorEnabled ? "2FA Active" : "Setup 2FA"}
+            </Badge>
+          </a>
+          <Badge variant={data.user.role === "admin" ? "default" : "secondary"}>
+            {data.user.role === "admin" ? "Admin" : "Coordinator"}
+          </Badge>
+        </div>
       </header>
       <main class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         {@render children()}
