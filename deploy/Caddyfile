@@ -1,0 +1,40 @@
+# Bondhu Care — Caddy 2 Reverse Proxy Configuration
+# Install at /etc/caddy/Caddyfile (or import from /etc/caddy/conf.d/bondhu-care.caddy)
+
+www.bondhucare.in {
+	redir https://bondhucare.in{uri} permanent
+}
+
+bondhucare.in {
+	encode zstd gzip
+
+	# Matches adapter-bun BODY_SIZE_LIMIT=55M for /get-opinion medical report uploads (5 x 10 MB + fields)
+	request_body {
+		max_size 55MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	@immutable path /_app/immutable/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up X-Forwarded-For {remote_host}
+
+		health_uri /health
+		health_interval 15s
+		health_timeout 5s
+	}
+
+	log {
+		output file /var/log/caddy/bondhu-care-access.log {
+			roll_size 50MiB
+			roll_keep 10
+		}
+	}
+}
