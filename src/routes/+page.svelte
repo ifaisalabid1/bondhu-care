@@ -284,7 +284,7 @@
       class="from-oxford-dark/95 via-oxford/80 to-oxford/45 absolute inset-0 bg-gradient-to-r"
     ></div>
 
-    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="relative z-10 mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <!-- Left Editorial Messaging -->
         <div class="text-white lg:col-span-7">
@@ -736,7 +736,7 @@
 
   <!-- 2. Zero-Fee / Direct-to-Hospital Trust Strip -->
   <section class="border-hairline border-b bg-white py-7">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <div class="flex items-start gap-3.5">
           <div
@@ -799,7 +799,7 @@
 
   <!-- 3. Medical Specialties Grid -->
   <section id="specialties" class="bg-alabaster py-16 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
           <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
@@ -895,7 +895,7 @@
 
   <!-- 4. Partner Hospitals Carousel with Live City Filters -->
   <section id="hospitals" class="border-hairline border-y bg-white py-16 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div class="max-w-2xl">
           <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
@@ -1048,7 +1048,7 @@
 
   <!-- 5. Senior Specialists Carousel -->
   <section id="doctors" class="bg-slatemist py-16 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-2xl">
           <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
@@ -1186,7 +1186,7 @@
 
   <!-- 6. 4-Step Patient Care Journey & Domestic/International Support -->
   <section id="how-it-works" class="border-hairline border-y bg-white py-16 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto mb-14 max-w-2xl text-center">
         <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
           Structured, Transparent Care
@@ -1360,7 +1360,7 @@
 
   <!-- 7. Indian Medical Hubs Grid -->
   <section id="cities" class="bg-alabaster py-16 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
         <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
           Premier Healthcare Hubs
@@ -1417,7 +1417,7 @@
   <!-- 8. Verified Patient Stories Carousel -->
   {#if data.testimonials.length > 0}
     <section id="stories" class="border-hairline border-y bg-white py-16 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div class="max-w-2xl">
             <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
@@ -1501,7 +1501,7 @@
   <!-- 9. Patient Guides & Educational Articles -->
   {#if data.guides.length > 0}
     <section id="guides" class="bg-slatemist py-16 lg:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
         <div class="mb-10 max-w-2xl">
           <span class="text-terracotta text-xs font-bold tracking-wider uppercase">
             Patient Education

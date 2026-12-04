@@ -71,7 +71,7 @@
 <JsonLd schema={jsonLdDocs} />
 
 <section class="border-hairline border-b bg-white py-8 lg:py-12">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
     <Breadcrumbs
       items={[
         { label: "Home", href: "/" },
@@ -165,7 +165,7 @@
 </section>
 
 <section class="bg-alabaster py-12 lg:py-16">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div class="space-y-8 lg:col-span-8">
         {#if data.doctor.bioHtml}

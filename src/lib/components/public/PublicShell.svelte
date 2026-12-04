@@ -61,7 +61,7 @@
   <!-- Top Utility Bar -->
   <div class="bg-oxford-dark border-b border-white/10 py-2.5 text-xs text-slate-300">
     <div
-      class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8"
+      class="mx-auto flex max-w-350 flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8"
     >
       <!-- eslint-disable svelte/no-navigation-without-resolve -- tel/mailto utility links -->
       <div class="flex items-center gap-4 sm:gap-6">
@@ -95,7 +95,7 @@
   <header
     class="border-hairline sticky top-0 z-40 border-b bg-white/90 backdrop-blur-md transition-all"
   >
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div class="flex h-16 items-center justify-between gap-4 sm:h-20">
         <a href={resolve("/")} class="group flex items-center gap-3 focus:outline-none">
           <div
@@ -243,7 +243,7 @@
 
   <!-- Sober Multi-Column Footer -->
   <footer class="bg-oxford-dark border-t border-white/10 pt-16 pb-24 text-slate-300 lg:pb-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
       <div
         class="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-4"
       >

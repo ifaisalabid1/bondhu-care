@@ -27,7 +27,7 @@
 <SeoHead meta={seoMeta} />
 
 <section class="border-hairline border-b bg-white py-10 lg:py-14">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
     <Breadcrumbs
       items={[{ label: "Home", href: "/" }, { label: "Guides" }]}
       currentPathname="/guides"
@@ -90,7 +90,7 @@
 </section>
 
 <section class="bg-alabaster py-12 lg:py-16">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
     {#if data.guides.length > 0}
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         {#each data.guides as guide (guide.id)}

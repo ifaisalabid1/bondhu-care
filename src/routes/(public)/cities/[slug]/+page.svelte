@@ -51,7 +51,7 @@
 {/if}
 
 <section class="border-hairline border-b bg-white py-8 lg:py-12">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
     <Breadcrumbs
       items={[
         { label: "Home", href: "/" },
@@ -115,7 +115,7 @@
 </section>
 
 <section class="bg-alabaster py-12 lg:py-16">
-  <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-350 space-y-12 px-4 sm:px-6 lg:px-8">
     {#if data.city.contentHtml}
       <div class="border-hairline rounded-2xl border bg-white p-6 sm:p-8">
         <RichContent html={data.city.contentHtml} />
