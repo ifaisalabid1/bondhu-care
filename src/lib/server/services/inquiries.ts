@@ -1,4 +1,9 @@
 import { error } from "@sveltejs/kit";
+import { findPublishedCities } from "#lib/server/repositories/cities.js";
+import { findPublishedDoctors } from "#lib/server/repositories/doctors.js";
+import { findPublishedHospitals } from "#lib/server/repositories/hospitals.js";
+import { findPublishedSpecialties } from "#lib/server/repositories/specialties.js";
+import { findPublishedTreatments } from "#lib/server/repositories/treatments.js";
 import { INQUIRY_NOTIFY_EMAIL } from "$app/env/private";
 import { INQUIRY_STATUS_META, SITE_CONFIG } from "#lib/config/site.js";
 import {
@@ -486,4 +491,22 @@ export async function deleteInquiry(locals: App.Locals, id: string, ipAddress?: 
 export function getDashboardStats(locals: App.Locals) {
   requireStaff(locals);
   return getAdminDashboardOverview();
+}
+
+export async function listPublicInquiryFormOptions() {
+  const [cities, specialties, treatmentsPage, hospitalsPage, doctorsPage] = await Promise.all([
+    findPublishedCities(),
+    findPublishedSpecialties(),
+    findPublishedTreatments({ page: 1, pageSize: 100 }),
+    findPublishedHospitals({ page: 1, pageSize: 100 }),
+    findPublishedDoctors({ page: 1, pageSize: 100 })
+  ]);
+
+  return {
+    cities,
+    specialties,
+    treatments: treatmentsPage.items,
+    hospitals: hospitalsPage.items,
+    doctors: doctorsPage.items
+  };
 }
