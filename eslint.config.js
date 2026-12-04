@@ -37,6 +37,19 @@ export default defineConfig(
     }
   },
   {
+    // Generated shadcn-svelte UI primitives rely on Svelte runes ($bindable/$props) and dynamic
+    // anchor props whose types are verified by svelte-check rather than raw typescript-eslint.
+    files: ["src/lib/components/ui/**/*.svelte", "src/lib/components/ui/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
+      "svelte/no-navigation-without-resolve": "off"
+    }
+  },
+  {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
     rules: {}

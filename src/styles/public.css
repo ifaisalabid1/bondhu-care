@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@plugin "@tailwindcss/typography";
+
+:root {
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-teal-soft: #f0fdfa;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --brand-teal: #0f766e;
+  --brand-teal-hover: #115e59;
+  --brand-teal-light: #ccfbf1;
+  --border-hairline: #e2e8f0;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
