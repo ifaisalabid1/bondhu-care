@@ -9,7 +9,7 @@
 
 {#if html.trim().length > 0}
   <div
-    class={`prose max-w-none prose-slate prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-slate-900 prose-a:text-teal-700 hover:prose-a:text-teal-800 ${className}`}
+    class={`prose-headings:text-oxford prose-a:text-cobalt hover:prose-a:text-oxford prose max-w-none prose-slate prose-headings:font-semibold prose-headings:tracking-tight ${className}`}
   >
     <!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized server-side via sanitizeRichHtml -->
     {@html html}

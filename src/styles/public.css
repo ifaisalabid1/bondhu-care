@@ -3,21 +3,32 @@
 
 @plugin "@tailwindcss/typography";
 
-:root {
-  --surface-canvas: #ffffff;
-  --surface-subtle: #f8fafc;
-  --surface-teal-soft: #f0fdfa;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #64748b;
-  --brand-teal: #0f766e;
-  --brand-teal-hover: #115e59;
-  --brand-teal-light: #ccfbf1;
-  --border-hairline: #e2e8f0;
-}
-
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-oxford: #0f2942;
+  --color-oxford-dark: #0a1e31;
+  --color-oxford-mid: #1b3b5c;
+
+  --color-cobalt: #235789;
+  --color-cobalt-light: #326fa8;
+
+  --color-terracotta: #b85d3b;
+  --color-terracotta-hover: #9e4d2f;
+  --color-terracotta-tint: #faf1ec;
+  --color-terracotta-border: #eed6c9;
+
+  --color-alabaster: #f8f7f4;
+  --color-slatemist: #f1f4f8;
+
+  --color-ink: #111827;
+  --color-ink-charcoal: #334155;
+  --color-ink-muted: #5c6b7a;
+  --color-hairline: #e2e6ec;
+
+  --shadow-soft: 0 4px 24px -4px rgba(15, 41, 66, 0.06), 0 2px 8px -2px rgba(15, 41, 66, 0.04);
+  --shadow-card: 0 12px 36px -8px rgba(15, 41, 66, 0.09), 0 2px 6px -1px rgba(15, 41, 66, 0.03);
 }
 
 @layer base {
@@ -27,9 +38,30 @@
   }
 
   body {
-    background-color: var(--surface-canvas);
-    color: var(--ink-primary);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  letter-spacing: -0.015em;
+}
+
+@keyframes formHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 93, 59, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(184, 93, 59, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 93, 59, 0);
+  }
+}
+
+.form-highlight-ring {
+  animation: formHighlight 1.2s ease-out;
 }

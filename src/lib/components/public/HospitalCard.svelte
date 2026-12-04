@@ -27,14 +27,17 @@
     heroImageKey = null
   }: Props = $props();
 
-  const imgSrc = $derived(mediaUrl(heroImageKey, { width: 640, height: 384, fit: "cover" }));
+  const imgSrc = $derived(mediaUrl(heroImageKey, { width: 800, height: 500, fit: "cover" }));
   const imgSrcSet = $derived(mediaSrcSet(heroImageKey, [400, 640, 960], { fit: "cover" }));
 </script>
 
 <article
-  class="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-teal-300 hover:shadow-sm"
+  class="group border-hairline bg-alabaster hover:border-cobalt/40 hover:shadow-soft flex h-full flex-col overflow-hidden rounded-2xl border transition-all"
 >
-  <a href={resolve(`/hospitals/${slug}` as "/")} class="relative block aspect-16/10 bg-slate-100">
+  <a
+    href={resolve(`/hospitals/${slug}` as "/")}
+    class="bg-slatemist relative block aspect-16/10 overflow-hidden"
+  >
     {#if imgSrc}
       <img
         src={imgSrc}
@@ -42,11 +45,11 @@
         sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 100vw"
         alt={name}
         loading="lazy"
-        class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
       />
     {:else}
-      <div class="flex h-full w-full items-center justify-center bg-teal-50/70 text-teal-700">
-        <Building2Icon class="size-10 opacity-60" />
+      <div class="bg-slatemist text-oxford flex h-full w-full items-center justify-center">
+        <Building2Icon class="size-10 opacity-50" />
       </div>
     {/if}
 
@@ -54,46 +57,50 @@
       <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
         {#each accreditations.slice(0, 3) as acc (acc)}
           <span
-            class="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-medium text-teal-800 shadow-xs ring-1 ring-slate-200/80"
+            class="text-oxford inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold shadow-xs"
           >
-            <ShieldCheckIcon class="size-3 text-teal-700" />
-            {acc}
+            <ShieldCheckIcon class="text-terracotta size-3" />
+            {acc} Accredited
           </span>
         {/each}
       </div>
     {/if}
   </a>
 
-  <div class="flex flex-1 flex-col justify-between gap-4 p-5">
+  <div class="flex flex-1 flex-col justify-between gap-4 bg-white p-5">
     <div class="flex flex-col gap-2">
-      <div class="flex items-center gap-1.5 text-xs font-medium text-teal-700">
-        <MapPinIcon class="size-3.5 shrink-0" />
-        <span>{cityName}{cityState ? `, ${cityState}` : ""}</span>
+      <div class="text-ink-muted flex items-center justify-between text-xs">
+        <span class="text-cobalt inline-flex items-center gap-1 font-semibold">
+          <MapPinIcon class="text-terracotta size-3.5 shrink-0" />
+          <span>{cityName}{cityState ? `, ${cityState}` : ""}</span>
+        </span>
+        {#if bedCount}
+          <span>{bedCount} Beds</span>
+        {/if}
       </div>
 
-      <h3 class="text-lg font-semibold tracking-tight text-slate-900">
+      <h3 class="font-editorial text-oxford text-lg leading-snug font-semibold sm:text-xl">
         <a
           href={resolve(`/hospitals/${slug}` as "/")}
-          class="hover:text-teal-700 focus-visible:outline-none"
+          class="hover:text-cobalt transition-colors focus-visible:outline-none"
         >
           {name}
         </a>
       </h3>
 
       {#if tagline}
-        <p class="line-clamp-2 text-sm leading-relaxed text-slate-600">{tagline}</p>
+        <p class="text-ink-muted line-clamp-2 text-xs leading-relaxed">{tagline}</p>
       {/if}
     </div>
 
-    <div
-      class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500"
-    >
-      <span>{bedCount ? `${bedCount}+ beds` : "Tertiary care partner"}</span>
+    <div class="border-hairline flex items-center justify-between border-t pt-3.5 text-xs">
+      <span class="text-ink-muted text-[11px] font-medium">Direct Hospital Billing</span>
       <a
         href={resolve(`/get-opinion?hospital=${slug}` as "/")}
-        class="font-medium text-teal-700 hover:text-teal-800"
+        class="text-cobalt hover:text-oxford inline-flex items-center gap-1 font-semibold"
       >
-        Request Opinion ->
+        <span>Enquire</span>
+        <span>-></span>
       </a>
     </div>
   </div>

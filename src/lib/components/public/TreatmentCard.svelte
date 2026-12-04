@@ -22,30 +22,30 @@
 </script>
 
 <article
-  class="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-sm"
+  class="border-hairline hover:border-cobalt/40 hover:shadow-soft flex flex-col justify-between gap-4 rounded-2xl border bg-white p-5 transition-all"
 >
   <div class="flex flex-col gap-2">
     {#if specialtyName}
-      <span class="text-xs font-medium tracking-wide text-teal-700 uppercase">
+      <span class="text-terracotta text-[11px] font-bold tracking-wider uppercase">
         {specialtyName}
       </span>
     {/if}
-    <h3 class="text-lg font-semibold tracking-tight text-slate-900">
-      <a href={resolve(`/treatments/${slug}` as "/")} class="hover:text-teal-700">
+    <h3 class="font-editorial text-oxford text-xl leading-snug font-semibold">
+      <a href={resolve(`/treatments/${slug}` as "/")} class="hover:text-cobalt transition-colors">
         {name}
       </a>
     </h3>
     {#if shortDescription}
-      <p class="line-clamp-3 text-sm leading-relaxed text-slate-600">{shortDescription}</p>
+      <p class="text-ink-muted line-clamp-3 text-sm leading-relaxed">{shortDescription}</p>
     {/if}
   </div>
 
-  <div class="flex flex-col gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+  <div class="border-hairline text-ink-charcoal flex flex-col gap-2 border-t pt-3.5 text-xs">
     {#if typicalHospitalStay || typicalRecoveryTime}
-      <div class="flex flex-wrap items-center gap-3 text-slate-500">
+      <div class="text-ink-muted flex flex-wrap items-center gap-3">
         {#if typicalHospitalStay}
           <span class="inline-flex items-center gap-1">
-            <ClockIcon class="size-3.5 text-teal-700" />
+            <ClockIcon class="text-terracotta size-3.5" />
             Stay: {typicalHospitalStay}
           </span>
         {/if}
@@ -58,13 +58,13 @@
     <div class="flex items-center justify-between pt-1">
       <a
         href={resolve(`/treatments/${slug}` as "/")}
-        class="font-medium text-slate-700 hover:text-teal-700"
+        class="text-ink-charcoal hover:text-oxford font-medium"
       >
         Explore procedure
       </a>
       <a
         href={resolve(`/get-opinion?treatment=${slug}` as "/")}
-        class="font-medium text-teal-700 hover:text-teal-800"
+        class="text-cobalt hover:text-oxford font-semibold"
       >
         Get Care Plan ->
       </a>

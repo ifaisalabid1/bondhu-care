@@ -34,18 +34,18 @@
 {#if totalPages > 1}
   <nav
     aria-label="Pagination"
-    class="mt-8 flex items-center justify-between border-t border-slate-200 pt-6"
+    class="border-hairline mt-8 flex items-center justify-between border-t pt-6"
   >
-    <p class="text-sm text-slate-500">
-      Page <span class="font-medium text-slate-900">{page}</span> of
-      <span class="font-medium text-slate-900">{totalPages}</span>
+    <p class="text-ink-muted text-sm">
+      Page <span class="text-oxford font-medium">{page}</span> of
+      <span class="text-oxford font-medium">{totalPages}</span>
     </p>
 
     <div class="flex items-center gap-2">
       {#if page > 1}
         <a
           href={resolve(buildHref(page - 1) as "/")}
-          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-teal-300 hover:text-teal-700"
+          class="border-hairline text-ink-charcoal hover:border-cobalt hover:text-oxford inline-flex items-center gap-1 rounded-xl border bg-white px-3.5 py-2 text-sm font-medium"
         >
           <ChevronLeftIcon class="size-4" />
           Previous
@@ -55,7 +55,7 @@
       {#if page < totalPages}
         <a
           href={resolve(buildHref(page + 1) as "/")}
-          class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-teal-300 hover:text-teal-700"
+          class="border-hairline text-ink-charcoal hover:border-cobalt hover:text-oxford inline-flex items-center gap-1 rounded-xl border bg-white px-3.5 py-2 text-sm font-medium"
         >
           Next
           <ChevronRightIcon class="size-4" />
