@@ -36,6 +36,57 @@ export function parseBooleanField(formData: FormData, name: string): boolean {
   return value === "true" || value === "on" || value === "1";
 }
 
+export function parseHospitalFormData(formData: FormData) {
+  return {
+    cityId: formData.get("cityId"),
+    name: formData.get("name"),
+    slug: formData.get("slug"),
+    tagline: formData.get("tagline"),
+    contentJson: parseRichJsonField(formData.get("contentJson")),
+    contentHtml: formData.get("contentHtml"),
+    address: formData.get("address"),
+    pincode: formData.get("pincode"),
+    latitude: formData.get("latitude"),
+    longitude: formData.get("longitude"),
+    establishedYear: formData.get("establishedYear"),
+    bedCount: formData.get("bedCount"),
+    icuBedCount: formData.get("icuBedCount"),
+    accreditations: parseJsonArrayField(formData.get("accreditations")),
+    airportDistanceKm: formData.get("airportDistanceKm"),
+    logoKey: formData.get("logoKey"),
+    heroImageKey: formData.get("heroImageKey"),
+    galleryKeys: parseJsonArrayField(formData.get("galleryKeys")),
+    specialtyIds: parseJsonArrayField(formData.get("specialtyIds")),
+    treatmentIds: parseJsonArrayField(formData.get("treatmentIds")),
+    seoTitle: formData.get("seoTitle"),
+    seoDescription: formData.get("seoDescription"),
+    isFeatured: parseBooleanField(formData, "isFeatured"),
+    isPublished: parseBooleanField(formData, "isPublished")
+  };
+}
+
+export function parseDoctorFormData(formData: FormData) {
+  return {
+    primaryHospitalId: formData.get("primaryHospitalId"),
+    name: formData.get("name"),
+    slug: formData.get("slug"),
+    designation: formData.get("designation"),
+    qualifications: formData.get("qualifications"),
+    experienceYears: formData.get("experienceYears"),
+    languagesSpoken: parseJsonArrayField(formData.get("languagesSpoken")),
+    contentJson: parseRichJsonField(formData.get("contentJson")),
+    contentHtml: formData.get("contentHtml"),
+    photoKey: formData.get("photoKey"),
+    hospitalIds: parseJsonArrayField(formData.get("hospitalIds")),
+    specialtyIds: parseJsonArrayField(formData.get("specialtyIds")),
+    treatmentIds: parseJsonArrayField(formData.get("treatmentIds")),
+    seoTitle: formData.get("seoTitle"),
+    seoDescription: formData.get("seoDescription"),
+    isFeatured: parseBooleanField(formData, "isFeatured"),
+    isPublished: parseBooleanField(formData, "isPublished")
+  };
+}
+
 export function handleAdminActionError(err: unknown, values?: Record<string, unknown>) {
   if (err instanceof z.ZodError) {
     const fieldErrors: Record<string, string[]> = {};
