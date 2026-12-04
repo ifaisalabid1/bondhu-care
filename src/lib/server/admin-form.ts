@@ -1,5 +1,21 @@
 import { fail, isHttpError } from "@sveltejs/kit";
 import * as z from "zod";
+import { listCityOptionsAdmin } from "#lib/server/services/cities.js";
+import { listDoctorOptionsAdmin } from "#lib/server/services/doctors.js";
+import { listHospitalOptionsAdmin } from "#lib/server/services/hospitals.js";
+import { listSpecialtyOptionsAdmin } from "#lib/server/services/specialties.js";
+import { listTreatmentOptionsAdmin } from "#lib/server/services/treatments.js";
+
+export async function loadFaqTargets(locals: App.Locals) {
+  const [city, specialty, treatment, hospital, doctor] = await Promise.all([
+    listCityOptionsAdmin(locals),
+    listSpecialtyOptionsAdmin(locals),
+    listTreatmentOptionsAdmin(locals),
+    listHospitalOptionsAdmin(locals),
+    listDoctorOptionsAdmin(locals)
+  ]);
+  return { city, specialty, treatment, hospital, doctor };
+}
 
 export interface AdminActionFailure {
   message: string;
@@ -82,6 +98,49 @@ export function parseDoctorFormData(formData: FormData) {
     treatmentIds: parseJsonArrayField(formData.get("treatmentIds")),
     seoTitle: formData.get("seoTitle"),
     seoDescription: formData.get("seoDescription"),
+    isFeatured: parseBooleanField(formData, "isFeatured"),
+    isPublished: parseBooleanField(formData, "isPublished")
+  };
+}
+
+export function parseArticleFormData(formData: FormData) {
+  return {
+    specialtyId: formData.get("specialtyId"),
+    treatmentId: formData.get("treatmentId"),
+    title: formData.get("title"),
+    slug: formData.get("slug"),
+    excerpt: formData.get("excerpt"),
+    coverImageKey: formData.get("coverImageKey"),
+    contentJson: parseRichJsonField(formData.get("contentJson")),
+    contentHtml: formData.get("contentHtml"),
+    seoTitle: formData.get("seoTitle"),
+    seoDescription: formData.get("seoDescription"),
+    status: formData.get("status")
+  };
+}
+
+export function parseFaqFormData(formData: FormData) {
+  return {
+    entityType: formData.get("entityType"),
+    entityId: formData.get("entityId"),
+    question: formData.get("question"),
+    answerJson: parseRichJsonField(formData.get("answerJson")),
+    answerHtml: formData.get("answerHtml"),
+    displayOrder: formData.get("displayOrder"),
+    isPublished: parseBooleanField(formData, "isPublished")
+  };
+}
+
+export function parseTestimonialFormData(formData: FormData) {
+  return {
+    patientName: formData.get("patientName"),
+    patientCountry: formData.get("patientCountry"),
+    hospitalId: formData.get("hospitalId"),
+    doctorId: formData.get("doctorId"),
+    treatmentId: formData.get("treatmentId"),
+    quote: formData.get("quote"),
+    storyJson: parseRichJsonField(formData.get("storyJson")),
+    storyHtml: formData.get("storyHtml"),
     isFeatured: parseBooleanField(formData, "isFeatured"),
     isPublished: parseBooleanField(formData, "isPublished")
   };
